@@ -250,12 +250,14 @@
             <id>placeholderapi</id>
             <url>https://repo.extendedclip.com/content/repositories/placeholderapi/</url>
         </repository>
+<!--        <repository>-->
+<!--            <id>devmart-other</id>-->
+<!--            <url>https://nexuslite.gcnt.net/repos/other/</url>-->
+<!--        </repository>-->
         <repository>
-            <id>devmart-other</id>
-            <url>https://nexuslite.gcnt.net/repos/other/</url>
+            <id>tcoded-releases</id>
+            <url>https://repo.tcoded.com/releases</url>
         </repository>
-        <!-- ... -->
-        <!-- ... -->
     </repositories>
     <dependencies>
         <dependency>
@@ -405,13 +407,7 @@
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
-            <version>4.6.1</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.mockito</groupId>
-            <artifactId>mockito-inline</artifactId>
-            <version>4.6.1</version>
+            <version>5.25.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -434,7 +430,7 @@
         <dependency>
             <groupId>com.tcoded</groupId>
             <artifactId>FoliaLib</artifactId>
-            <version>0.3.1</version>
+            <version>0.5.2</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>

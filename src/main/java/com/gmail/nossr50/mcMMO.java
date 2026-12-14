@@ -147,16 +147,6 @@ public class mcMMO extends JavaPlugin {
     private FoliaLib foliaLib;
     private PartyManager partyManager;
 
-//    private RepairConfig repairConfig;
-//    private SalvageConfig salvageConfig;
-//    private PersistentDataConfig persistentDataConfig;
-//    private ChatConfig chatConfig;
-//    private CoreSkillsConfig coreSkillsConfig;
-//    private RankConfig rankConfig;
-//    private TreasureConfig treasureConfig;
-//    private FishingTreasureConfig fishingTreasureConfig;
-//    private SoundConfig soundConfig;
-
     public static NamespacedKey nskOPMobStackerStackSize;
 
     public mcMMO() {
@@ -169,40 +159,24 @@ public class mcMMO extends JavaPlugin {
         super(loader, description, dataFolder, file);
     }
 
-
-    /**
-     * Things to be run when the plugin is enabled.
-     */
     @Override
     public void onEnable() {
         try {
-            //Filter out any debug messages (if debug/verbose logging is not enabled)
             getLogger().setFilter(new LogFilter(this));
-
-            //Folia lib plugin instance
             foliaLib = new FoliaLib(this);
-            InvalidTickDelayNotifier.disableNotifications = true;
+            foliaLib.disableInvalidTickValueWarning();
 
             nskOPMobStackerStackSize = new NamespacedKey("opmobstacker", "stacksize");
             getLogger().info("OPMobStacker NSK: " + nskOPMobStackerStackSize.toString());
 
             setupFilePaths();
-            generalConfig = new GeneralConfig(getDataFolder()); //Load before skillTools
-            skillTools = new SkillTools(this); //Load after general config
-
-            //Init configs
+            generalConfig = new GeneralConfig(getDataFolder());
+            skillTools = new SkillTools(this);
             advancedConfig = new AdvancedConfig(getDataFolder());
             partyConfig = new PartyConfig(getDataFolder());
-
-            //Store this value so other plugins can check it
             isRetroModeEnabled = generalConfig.getIsRetroMode();
-
-            //Platform Manager
             platformManager = new PlatformManager();
-
-            //metadata service
             metadataService = new MetadataService(this);
-
             MetadataConstants.MCMMO_METADATA_VALUE = new FixedMetadataValue(this, true);
 
             PluginManager pluginManager = getServer().getPluginManager();
@@ -210,10 +184,7 @@ public class mcMMO extends JavaPlugin {
             projectKorraEnabled = pluginManager.getPlugin("ProjectKorra") != null;
 
             upgradeManager = new UpgradeManager();
-
             modManager = new ModManager();
-
-            //Init Material Maps
             materialMapStore = new MaterialMapStore();
 
             loadConfigFiles();
